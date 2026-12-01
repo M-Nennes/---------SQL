@@ -7,3 +7,9 @@ WHERE age BETWEEN 20 AND 27
 SELECT *
 FROM Customers
 WHERE last_name LIKE "R%"
+
+-- Βρείτε όλα τα επίθετα των πελατών όπου έχουν παραγγείλει πληκτρολόγιο
+SELECT Customers.last_name
+FROM Customers JOIN Orders
+ON Customers.customer_id = Order.customer_id
+WHERE Orders.item = "Keyboard"
